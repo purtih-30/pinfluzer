@@ -9,7 +9,7 @@ const u=await fetch(url+'/auth/v1/user',{headers:{apikey:key,Authorization:auth}
 if(!u.ok)return res.status(401).json({error:'Sign in again'});
 const user=await u.json();
 if(!owner||user.id!==owner||!user.email_confirmed_at)return res.status(403).json({error:'Owner access required'});
-const token=process.env.PINTEREST_ACCESS_TOKEN;
+const token=process.env.PINTEREST_ACCESS_TOKEN_2||process.env.PINTEREST_ACCESS_TOKEN;
 if(!token)return res.status(503).json({error:'Production token not configured'});
 const board=typeof req.body?.board==='string'?req.body.board:'';
 if(board&&!/^[0-9]{1,30}$/.test(board))return res.status(400).json({error:'Invalid board'});
